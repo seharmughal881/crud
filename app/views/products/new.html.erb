@@ -1,0 +1,96 @@
+<div class="min-h-screen bg-gray-50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">New Product</h1>
+      <p class="mt-2 text-gray-600">Add a new product to your inventory.</p>
+    </div>
+
+    <% if @product.errors.any? %>
+      <div class="bg-red-50 border border-red-200 rounded-md p-4 mb-6">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="text-sm font-medium text-red-800">
+              There were <%= pluralize(@product.errors.count, "error") %> with your submission:
+            </h3>
+            <div class="mt-2 text-sm text-red-700">
+              <ul class="list-disc list-inside space-y-1">
+                <% @product.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="bg-white shadow sm:rounded-lg">
+      <form action="<%= products_path %>" method="post" class="space-y-6">
+        <%= csrf_meta_tags %>
+        <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+        
+        <div class="px-4 py-5 sm:p-6 space-y-6">
+          <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+            <div class="sm:col-span-3">
+              <%= label_tag :product_name, "Product Name", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1">
+                <%= text_field_tag "product[name]", @product.name, class: "shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md", required: true %>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= label_tag :product_sku, "SKU", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1">
+                <%= text_field_tag "product[sku]", @product.sku, class: "shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md", required: true %>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= label_tag :product_category, "Category", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1">
+                <%= text_field_tag "product[category]", @product.category, class: "shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md", required: true %>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= label_tag :product_price, "Price", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1 relative rounded-md shadow-sm">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="text-gray-500 sm:text-sm">$</span>
+                </div>
+                <%= number_field_tag "product[price]", @product.price, step: "0.01", min: "0", class: "focus:ring-blue-500 focus:border-blue-500 block w-full pl-7 pr-12 sm:text-sm border-gray-300 rounded-md", required: true %>
+              </div>
+            </div>
+
+            <div class="sm:col-span-3">
+              <%= label_tag :product_stock, "Stock Quantity", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1">
+                <%= number_field_tag "product[stock]", @product.stock, min: "0", class: "shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md", required: true %>
+              </div>
+            </div>
+
+            <div class="sm:col-span-6">
+              <%= label_tag :product_description, "Description", class: "block text-sm font-medium text-gray-700" %>
+              <div class="mt-1">
+                <%= text_area_tag "product[description]", @product.description, rows: 4, class: "shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md" %>
+              </div>
+              <p class="mt-2 text-sm text-gray-500">Brief description of the product.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-3 bg-gray-50 text-right sm:px-6 sm:rounded-b-lg">
+          <%= link_to "Cancel", products_path, class: "bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+          <button type="submit" class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+            Create Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
